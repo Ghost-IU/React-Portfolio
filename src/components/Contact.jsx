@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from "react";
 const Contact = () => {
   const [visible, setVisible] = useState(false);
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
   const ref = useRef();
 
   useEffect(() => {
@@ -16,14 +17,21 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     const form = e.target;
     const data = new FormData(form);
-    await fetch("https://getform.io/f/78b27cb5-c604-4ec8-8abe-86542680800f", {
-      method: "POST",
-      body: data,
-    });
-    setSent(true);
-    form.reset();
+    try {
+      await fetch("https://getform.io/f/78b27cb5-c604-4ec8-8abe-86542680800f", {
+        method: "POST",
+        body: data,
+      });
+      setSent(true);
+      form.reset();
+    } catch (err) {
+      console.error("Form error:", err);
+    } finally {
+      setLoading(false);
+    }
   };
 
   const inputClass = "w-full bg-[rgba(255,255,255,0.04)] border border-[rgba(255,255,255,0.08)] text-[#ccd6f6] placeholder-[#4a6080] px-4 py-3 text-[14px] outline-none focus:border-[rgba(0,255,128,0.4)] transition-colors duration-200";
@@ -113,10 +121,11 @@ const Contact = () => {
                 />
                 <button
                   type="submit"
-                  className="self-start bg-transparent border border-[rgba(0,255,128,0.4)] text-[#00ff80] text-[13px] px-7 py-3 hover:bg-[rgba(0,255,128,0.08)] hover:border-[#00ff80] transition-all duration-200"
+                  disabled={loading}
+                  className="self-start bg-transparent border border-[rgba(0,255,128,0.4)] text-[#00ff80] text-[13px] px-7 py-3 hover:bg-[rgba(0,255,128,0.08)] hover:border-[#00ff80] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   style={{ fontFamily: "'JetBrains Mono', monospace", borderRadius: "2px", letterSpacing: "0.05em" }}
                 >
-                  Send message →
+                  {loading ? "Sending..." : "Send message →"}
                 </button>
               </form>
             )}
