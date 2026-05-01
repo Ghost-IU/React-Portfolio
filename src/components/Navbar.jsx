@@ -1,134 +1,126 @@
-import { React, useState } from "react";
-import { FaBars, FaGithub, FaLinkedin, FaTimes } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
-import { BsFillPersonLinesFill } from "react-icons/bs";
-import Logo from "../assets/logo.png";
+import React, { useState, useEffect } from "react";
+import { FaBars, FaTimes, FaGithub } from "react-icons/fa";
 import { Link } from "react-scroll";
+
+const navLinks = ["home", "about", "skills", "work", "contact"];
 
 const Navbar = () => {
   const [nav, setNav] = useState(false);
-  const handleClick = () => setNav(!nav);
-  return (
-    <div className="fixed w-full h-[80px] flex justify-between items-center px-4 bg-[#0a192f] text-gray-300">
-      <div>
-        <img src={Logo} alt="logo" style={{ width: "120px" }} />
-      </div>
+  const [scrolled, setScrolled] = useState(false);
 
-      {/* menu */}
-      <ul className="hidden md:flex">
-        <li>
-          <Link to="home" smooth={true} duration={500}>
-            Home
-          </Link>
-        </li>
-        <li>
-          <Link to="about" smooth={true} duration={500}>
-            About
-          </Link>
-        </li>
-        <li>
-          <Link to="skills" smooth={true} duration={500}>
-            Skills
-          </Link>
-        </li>
-        <li>
-          <Link to="work" smooth={true} duration={500}>
-            Work
-          </Link>
-        </li>
-        <li>
-          <Link to="contact" smooth={true} duration={500}>
-            Contact
-          </Link>
-        </li>
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 20);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <nav
+      className="fixed w-full z-50 transition-all duration-300"
+      style={{
+        fontFamily: "'JetBrains Mono', monospace",
+        background: scrolled ? "rgba(10,25,47,0.95)" : "transparent",
+        backdropFilter: scrolled ? "blur(10px)" : "none",
+        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "none",
+        height: "70px",
+        display: "flex",
+        alignItems: "center",
+        padding: "0 2rem",
+        justifyContent: "space-between",
+      }}
+    >
+      {/* Logo / wordmark */}
+      <Link to="home" smooth duration={500} className="cursor-pointer">
+        <span style={{ color: "#00ff80", fontSize: "14px", letterSpacing: "0.05em" }}>
+          lkp
+        </span>
+        <span style={{ color: "#4a9eff", fontSize: "14px" }}>://</span>
+        <span style={{ color: "#8892b0", fontSize: "14px" }}>portfolio</span>
+      </Link>
+
+      {/* Desktop nav links */}
+      <ul className="hidden md:flex items-center gap-8">
+        {navLinks.map((item, i) => (
+          <li key={item}>
+            <Link
+              to={item}
+              smooth
+              duration={500}
+              className="cursor-pointer text-[#8892b0] hover:text-[#00ff80] transition-colors duration-200 text-[12px] tracking-[0.08em] uppercase"
+              activeClass="text-[#00ff80]"
+              spy={true}
+            >
+              <span style={{ color: "#4a9eff" }}>{String(i).padStart(2, "0")}.</span>{" "}
+              {item}
+            </Link>
+          </li>
+        ))}
       </ul>
+
+      {/* Desktop right: GitHub + Resume */}
+      <div className="hidden md:flex items-center gap-4">
+        <a
+          href="https://github.com/likhithkp"
+          target="_blank"
+          rel="noreferrer"
+          className="text-[#8892b0] hover:text-[#00ff80] transition-colors duration-200"
+        >
+          <FaGithub size={18} />
+        </a>
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noreferrer"
+          className="text-[12px] text-[#00ff80] border border-[rgba(0,255,128,0.4)] px-4 py-2 hover:bg-[rgba(0,255,128,0.08)] hover:border-[#00ff80] transition-all duration-200"
+          style={{ borderRadius: "2px", letterSpacing: "0.05em" }}
+        >
+          resume
+        </a>
+      </div>
 
       {/* Hamburger */}
-      <div onClick={handleClick} className="md:hidden z-10 cursor-pointer">
-        {!nav ? <FaBars /> : <FaTimes />}
-      </div>
-
-      {/* Mobile Menu */}
-      <ul
-        className={
-          !nav
-            ? 'hidden'
-            : 'absolute top-0 left-0 w-full h-screen bg-[#0a192f] flex flex-col justify-center items-center'
-        }
+      <div
+        onClick={() => setNav(!nav)}
+        className="md:hidden cursor-pointer text-[#8892b0] hover:text-[#00ff80] transition-colors z-50"
       >
-        <li className='py-6 text-4xl'>
-          <Link onClick={handleClick} to='home' smooth={true} duration={500}>
-            Home
-          </Link>
-        </li>
-        <li className='py-6 text-4xl'>
-          {' '}
-          <Link onClick={handleClick} to='about' smooth={true} duration={500}>
-            About
-          </Link>
-        </li>
-        <li className='py-6 text-4xl'>
-          {' '}
-          <Link onClick={handleClick} to='skills' smooth={true} duration={500}>
-            Skills
-          </Link>
-        </li>
-        <li className='py-6 text-4xl'>
-          {' '}
-          <Link onClick={handleClick} to='work' smooth={true} duration={500}>
-            Work
-          </Link>
-        </li>
-        <li className='py-6 text-4xl'>
-          {' '}
-          <Link onClick={handleClick} to='contact' smooth={true} duration={500}>
-            Contact
-          </Link>
-        </li>
-      </ul>
-
-      {/* Contact Links */}
-      <div className="hidden lg:flex fixed flex-col top-[35%] left-0">
-        <ul>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-blue-600">
-            <a
-              className="flex justify-between items-center w-full text-gray-300"
-              href="https://www.linkedin.com/in/likhithkp09/"
-            >
-              Linkedin
-              <FaLinkedin size={30} />
-            </a>
-          </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#333333]">
-            <a
-              className="flex justify-between items-center w-full text-gray-300"
-              href="https://github.com/likhithkp"
-            >
-              Github
-              <FaGithub size={30} />
-            </a>
-          </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#6fc2b0]">
-            <a
-              className="flex justify-between items-center w-full text-gray-300"
-              href="mailto:likhithkpnet@gmail.com"
-            >
-              Email
-              <HiOutlineMail size={30} />
-            </a>
-          </li>
-          <li className="w-[160px] h-[60px] flex justify-between items-center ml-[-100px] hover:ml-[-10px] duration-300 bg-[#565f69]">
-            <a
-              className="flex justify-between items-center w-full text-gray-300"
-              href="/resume.pdf"
-            >
-              Resume
-              <BsFillPersonLinesFill size={30} />
-            </a>
-          </li>
-        </ul>
+        {nav ? <FaTimes size={20} /> : <FaBars size={20} />}
       </div>
-    </div>
+
+      {/* Mobile menu */}
+      <div
+        className={`fixed inset-0 bg-[#0a192f] flex flex-col justify-center items-center gap-8 transition-all duration-300 md:hidden ${
+          nav ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        }`}
+        style={{ zIndex: 40 }}
+      >
+        {navLinks.map((item, i) => (
+          <Link
+            key={item}
+            to={item}
+            smooth
+            duration={500}
+            onClick={() => setNav(false)}
+            className="cursor-pointer text-[#8892b0] hover:text-[#00ff80] transition-colors duration-200 text-[13px] tracking-[0.1em] uppercase"
+          >
+            <span style={{ color: "#4a9eff" }}>{String(i).padStart(2, "0")}.</span>{" "}
+            {item}
+          </Link>
+        ))}
+        <a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noreferrer"
+          className="text-[12px] text-[#00ff80] border border-[rgba(0,255,128,0.4)] px-6 py-3 mt-4"
+          style={{ borderRadius: "2px", letterSpacing: "0.08em" }}
+        >
+          resume
+        </a>
+      </div>
+
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+      `}</style>
+    </nav>
   );
 };
 

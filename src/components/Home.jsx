@@ -35,7 +35,7 @@ const Home = () => {
   return (
     <div
       name="home"
-      className="bg-[#0a192f] w-full min-h-screen relative overflow-hidden flex items-center"
+      className="bg-[#0a192f] w-full min-h-screen relative overflow-hidden flex items-center pt-[70px]"
       style={{ fontFamily: "'DM Sans', sans-serif" }}
     >
       {/* Grid background */}

@@ -24,6 +24,7 @@ const Contact = () => {
       await fetch("https://getform.io/f/78b27cb5-c604-4ec8-8abe-86542680800f", {
         method: "POST",
         body: data,
+        headers: { "Accept": "application/json" },
       });
       setSent(true);
       form.reset();
