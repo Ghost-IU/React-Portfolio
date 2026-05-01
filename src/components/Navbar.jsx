@@ -57,7 +57,7 @@ const Navbar = () => {
         ))}
       </ul>
 
-      {/* Desktop right: GitHub + Resume */}
+      {/* Desktop right: GitHub */}
       <div className="hidden md:flex items-center gap-4">
         <a
           href="https://github.com/likhithkp"
@@ -66,15 +66,6 @@ const Navbar = () => {
           className="text-[#8892b0] hover:text-[#00ff80] transition-colors duration-200"
         >
           <FaGithub size={18} />
-        </a>
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noreferrer"
-          className="text-[12px] text-[#00ff80] border border-[rgba(0,255,128,0.4)] px-4 py-2 hover:bg-[rgba(0,255,128,0.08)] hover:border-[#00ff80] transition-all duration-200"
-          style={{ borderRadius: "2px", letterSpacing: "0.05em" }}
-        >
-          resume
         </a>
       </div>
 
@@ -106,15 +97,6 @@ const Navbar = () => {
             {item}
           </Link>
         ))}
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noreferrer"
-          className="text-[12px] text-[#00ff80] border border-[rgba(0,255,128,0.4)] px-6 py-3 mt-4"
-          style={{ borderRadius: "2px", letterSpacing: "0.08em" }}
-        >
-          resume
-        </a>
       </div>
 
       <style>{`
