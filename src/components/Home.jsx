@@ -15,7 +15,10 @@ const Home = () => {
           I am a Software Developer.
         </h3>
         <p className="text-[#8892b0] py-4 max-w-[700px]">
-          As a developer, I intricately weave brilliance into the fabric of every codebase. With a relentless dedication from conception to execution, I sculpt seamless digital experiences that push the boundaries of what's possible.
+          As a dev, I intricately weave brilliance into the fabric of every
+          codebase. With a relentless dedication from conception to execution, I
+          sculpt seamless digital experiences that push the boundaries of what's
+          possible.
         </p>
         <div>
           <Link to="work" smooth={true} duration={500}>
@@ -33,4 +36,3 @@ const Home = () => {
 };
 
 export default Home;
-
